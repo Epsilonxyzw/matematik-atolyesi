@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matematik Atölyesi • Alan ve çevre</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ec;color:#172f36;font:17px/1.5 system-ui}
+main{max-width:1100px;margin:auto;padding:0 4% 40px}
+header,nav,.line,.metrics{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:22px 0;border-bottom:1px solid #ced4cb;font-weight:750}
+.logo{display:inline-block;background:#ffbd4a;padding:3px 10px;border-radius:10px;transform:rotate(-7deg);margin-right:8px}
+small,label{font-size:14px;font-weight:650}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;border-radius:12px;padding:10px 16px;font-weight:650}
+nav{background:#e3e7dd;padding:4px;border-radius:15px;gap:0;font-size:15px}
+[aria-pressed=true]{background:white;box-shadow:0 2px 4px #0001}
+h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.05em;margin:24px 0 14px}
+article{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+section,aside{background:white;border:1px solid #dbe0d8;border-radius:24px;padding:clamp(16px,2.2vw,28px)}
+aside{background:#15383e;color:white;display:flex;flex-direction:column}
+svg{display:block;width:100%;touch-action:none;cursor:crosshair;user-select:none}
+input{accent-color:#087869;width:100%;margin:12px 0;height:24px}
+.metrics>div{flex:1;padding:14px;background:#d9f6e9;border-radius:16px;color:#105346}
+.metrics>div+div{background:#fff0d3;color:#724007}
+strong{display:block;font-size:28px}
+.metrics small{display:block;font-size:13px}
+#tag{color:#9be6cf;letter-spacing:.12em;font-size:13px}
+h2{font-size:26px;line-height:1.3;margin:14px 0}
+p{margin:8px 0 16px}
+#action{background:#ffbf50;width:100%;color:#183238;margin-top:auto}
+#hint{color:#bdeadd;text-align:left;padding-left:0}
+#feedback{color:#ffdf96;font-weight:600}
+#history{font-size:15px;margin-bottom:16px}
+@media(max-width:760px){article{grid-template-columns:1fr}header{flex-wrap:wrap;padding:12px 0}nav{width:100%}nav button{flex:1}h1{margin:12px 0}.metrics>div{padding:10px}strong{font-size:23px}}
+</style>
+<main>
+<header><div><span class="logo">▦</span> Matematik Atölyesi</div><nav><button id="free" aria-pressed="true">Keşfet</button><button id="play" aria-pressed="false">Görevler</button></nav></header>
+<h1>Alan ve çevre</h1>
+<article>
+<section>
+<small>Turuncu noktayı sürükle veya bir kesişime dokun.</small>
+<svg viewBox="0 0 520 360" role="img" aria-label="Kareli zeminde dikdörtgen">
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#abc3bc" stroke-width="1.6"/></pattern></defs>
+<rect id="shape" x="40" fill="#70e2bf" stroke="#087869" stroke-width="4"/>
+<rect x="40" y="40" width="440" height="280" fill="url(#grid)" stroke="#abc3bc"/>
+<g fill="#15383e" font-size="19" text-anchor="middle" font-weight="700"><text id="wx" y="346"/><text id="hy" x="18"/></g>
+<circle id="dot" r="12" fill="#ffb02c" stroke="#18383e" stroke-width="3"/>
+</svg>
+<div class="metrics"><div>Alan<strong id="area"></strong><small id="af"></small></div><div>Çevre<strong id="per"></strong><small id="pf"></small></div></div>
+</section>
+<aside>
+<b id="tag"></b><h2 id="title"></h2>
+<label for="w">Yatay kenar · <output id="wo"></output> birim</label>
+<input id="w" type="range" min="1" max="11" value="6">
+<label for="h">Dikey kenar · <output id="ho"></output> birim</label>
+<input id="h" type="range" min="1" max="7" value="4">
+<div id="history"></div>
+<button id="hint"></button><div id="tip"></div>
+<p id="feedback" role="status"></p>
+<button id="action"></button>
+</aside></article></main>
+<script src="app.js"></script>
+</html>
